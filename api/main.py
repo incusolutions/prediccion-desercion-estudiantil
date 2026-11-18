@@ -61,6 +61,7 @@ async def ciclo_de_vida(_app):
         estado["modelos"][momento] = {"pipe": joblib.load(base / carpeta / "modelo.joblib"), "umbral": ficha["umbral"],
                                       "columnas": ficha["entradas_crudas"]}
     estado["resumen"] = json.loads((base / "resumen.json").read_text(encoding="utf-8"))
+    estado["prueba"] = json.loads((base / "puntajes_prueba.json").read_text(encoding="utf-8"))
     yield
     estado.clear()
 
@@ -70,6 +71,16 @@ app = FastAPI(title="Alerta temprana de deserción estudiantil", version="1.0.0"
               description="Ejemplo educativo: dice si un perfil de estudiante merece una alerta de apoyo, al matricularse o tras el primer semestre. "
                           "Entrenado con datos de una universidad de Portugal. No guarda lo que se envía.")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["GET", "POST"], allow_headers=["*"])
+
+
+@app.middleware("http")
+async def web_sin_cache(request: Request, call_next):
+    """La página y sus archivos se vuelven a pedir siempre (si no cambiaron, el servidor responde 304 sin reenviarlos):
+    así un cambio de estilo se ve al recargar, sin tener que vaciar la caché del navegador."""
+    respuesta = await call_next(request)
+    if "/api/" not in request.url.path:
+        respuesta.headers["Cache-Control"] = "no-cache"
+    return respuesta
 
 
 # ---------------------------------------------------------------------------------------------- esquemas
@@ -193,6 +204,13 @@ def modelo():
     audit = {clave: {col: filas for col, filas in cols.items() if len(filas) >= 2} for clave, cols in r["auditoria"].items()}
     return {"modelos": {"matricula": r["modelos"]["a"], "primer_semestre": r["modelos"]["b"]}, "reglas_simples_primer_semestre": r["reglas_b"],
             "auditoria": {"matricula": audit["a"], "primer_semestre": audit["b"]}, "limites": LIMITES, "fuente": FUENTE, "generado": r["generado"]}
+
+
+@app.get("/api/prueba", summary="Los estudiantes de la prueba: qué pasó y qué puntaje dio cada modelo")
+def prueba():
+    """Un estudiante por posición, sin nombres ni datos personales. El puntaje NO es un porcentaje de riesgo: solo ordena a los
+    estudiantes; la alerta es puntaje >= umbral."""
+    return estado["prueba"]
 
 
 @app.get("/api/salud", summary="¿Está vivo?")

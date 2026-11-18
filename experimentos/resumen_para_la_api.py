@@ -34,6 +34,7 @@ def conteo(alerta, y):
 
 
 resumen = {"generado": datetime.now(timezone.utc).isoformat(timespec="seconds"), "modelos": {}, "reglas_b": [], "auditoria": {}}
+puntajes = {}
 
 for clave, nombre in MODELOS.items():
     c = completar(cargar_config(str(RAIZ / "configs" / f"{nombre}.py")))
@@ -42,7 +43,15 @@ for clave, nombre in MODELOS.items():
     ficha = json.loads((RAIZ / "modelos" / nombre / "ficha.json").read_text(encoding="utf-8"))
     pipe = joblib.load(RAIZ / "modelos" / nombre / "modelo.joblib")
     umbral = ficha["umbral"]
-    alerta = pipe.predict_proba(Xp)[:, 1] >= umbral
+    puntaje = pipe.predict_proba(Xp)[:, 1]
+    alerta = puntaje >= umbral
+    # Los dos modelos se prueban con los mismos estudiantes: la cuadrícula de la página los pinta una vez y cambia el puntaje.
+    if "indice_prueba" in globals():
+        assert list(Xp.index) == indice_prueba, "los dos modelos deben tener la misma prueba"
+    else:
+        indice_prueba = list(Xp.index)
+        reales = [int(v) for v in yp]
+    puntajes[clave] = [round(float(v), 6) for v in puntaje]       # con 3 decimales un estudiante en el borde del umbral cambiaba de lado
     mia = conteo(alerta, yp)
 
     # El resultado guardado en la ficha al entrenar debe coincidir con lo que da el modelo guardado hoy.
@@ -83,6 +92,10 @@ for clave, nombre in MODELOS.items():
             resumen["reglas_b"].append({"regla": nom, **conteo(regla.values, yp)})
 
 (RAIZ / "modelos" / "resumen.json").write_text(json.dumps(resumen, ensure_ascii=False, indent=1), encoding="utf-8")
+# Un estudiante por posición: lo que pasó de verdad (1 = desertó) y el puntaje de cada modelo. Sin nombres ni datos personales.
+prueba = {"umbral_a": resumen["modelos"]["a"]["umbral"], "umbral_b": resumen["modelos"]["b"]["umbral"],
+          "real": reales, "a": puntajes["a"], "b": puntajes["b"]}
+(RAIZ / "modelos" / "puntajes_prueba.json").write_text(json.dumps(prueba, separators=(",", ":")), encoding="utf-8")
 for k, m in resumen["modelos"].items():
     print(k, m["carpeta"], f"umbral {m['umbral']}", f"detecta {m['detecta']}", f"escapan {m['se_escapan']}", f"falsas {m['falsas_alarmas']}", f"costo {m['costo']}")
 for r in resumen["reglas_b"]:
