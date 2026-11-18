@@ -140,6 +140,8 @@ class ReglaSimple(BaseModel):
 class Evaluacion(BaseModel):
     momento: str
     alerta: bool = Field(description="True si el modelo recomienda ofrecer apoyo a este estudiante")
+    puntaje: float = Field(description="Puntaje del modelo para este perfil (0 a 1). NO es un porcentaje de riesgo: solo ordena a los estudiantes; hay alerta si es mayor o igual al corte")
+    corte: float = Field(description="El corte (umbral) de la alerta de este modelo, elegido por costo")
     valor: Valor = Field(description="Qué tan confiable es una alerta de este modelo (medido en la prueba)")
     regla_simple: ReglaSimple | None = Field(default=None, description="Lo que diría una regla simple (solo en primer_semestre)")
     avisos: list[str]
@@ -168,7 +170,8 @@ def evaluar(p: Perfil):
     datos = {A_COLUMNA[k]: v for k, v in p.model_dump().items() if k in A_COLUMNA and v is not None}
     datos["Daytime/evening attendance"] = 0 if p.carrera in NOCTURNAS else 1
     fila = pd.DataFrame([{c: float(datos[c]) for c in m["columnas"]}])
-    alerta = bool(m["pipe"].predict_proba(fila)[0, 1] >= m["umbral"])
+    puntaje = float(m["pipe"].predict_proba(fila)[0, 1])
+    alerta = puntaje >= m["umbral"]
 
     avisos = []
     if not (95 <= p.nota_admision <= 190) or not (95 <= p.nota_estudios_previos <= 190):
@@ -185,7 +188,8 @@ def evaluar(p: Perfil):
         corte = r["reglas_b"][1]                                  # «aprobó menos de la mitad de las materias inscritas»
         regla = ReglaSimple(regla=corte["regla"], alerta=p.sem1_aprobadas < p.sem1_inscritas / 2, valor=valor(corte))
     avisos.append("Ejemplo educativo con datos de Portugal: no sirve para decidir sobre una persona. No se guarda nada de lo que escribe.")
-    return Evaluacion(momento=p.momento, alerta=alerta, valor=valor(r["modelos"][MODELOS[p.momento][0]]), regla_simple=regla, avisos=avisos)
+    return Evaluacion(momento=p.momento, alerta=alerta, puntaje=round(puntaje, 4), corte=m["umbral"], valor=valor(r["modelos"][MODELOS[p.momento][0]]),
+                      regla_simple=regla, avisos=avisos)
 
 
 @app.get("/api/opciones", summary="Listas para el formulario")
