@@ -60,6 +60,93 @@
 .cifras dt { font-size: 15px; line-height: 1.35; color: var(--tinta-suave); max-width: 26ch; }
 @media (max-width: 860px) { .ad-cuerpo { grid-template-columns: 1fr; } .cien { max-width: 300px; } }
 
+/* ---------- «Uno por uno»: los 726 estudiantes ordenados por puntaje y un umbral que se mueve ---------- */
+.uno-datos { align-items: flex-start; gap: 16px; }
+.uno-grid { max-width: min(100%, 56vh); gap: clamp(2px, .3vw, 4px); }
+.uno-grid .p { border: 2px solid transparent; background: var(--tinta); opacity: .13; transition: background .25s ease, opacity .25s ease, border-color .25s ease; animation: none; }
+.uno-grid .p.a { opacity: .6; }
+.uno-grid .p.d { background: transparent; border-color: var(--coral); opacity: 1; }
+.uno-grid .p.d.a { background: var(--coral); }
+.umbral { width: min(100%, 520px); display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; }
+.umbral label { flex: 1 1 100%; font-size: 15px; font-weight: 600; }
+.umbral output { font-variant-numeric: tabular-nums; font-weight: 728; font-stretch: 151%; letter-spacing: -0.02em; }
+.umbral input[type="range"] { flex: 1 1 260px; accent-color: var(--tinta); height: 28px; }
+.enlace-boton { border: 0; background: none; padding: 0; font: inherit; font-size: 14px; color: var(--verde); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.enlace-boton:disabled { color: var(--tinta-suave); text-decoration: none; cursor: default; }
+.mini { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 22px; width: min(100%, 560px); }
+.mini dd { margin: 0; font-weight: 728; font-stretch: 151%; font-size: clamp(26px, 2.5vw, 38px); letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+.mini dt { margin-top: 6px; font-size: 13px; line-height: 1.3; color: var(--tinta-suave); }
+.u-leyenda { margin: 0; gap: 4px 22px; font-size: 13px; }
+.u-leyenda i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; border: 2px solid transparent; flex: none; }
+.u-leyenda .k-si { background: var(--coral); border-color: var(--coral); opacity: 1; }
+.u-leyenda .k-escapa { background: transparent; border-color: var(--coral); opacity: 1; }
+.u-leyenda .k-falsa { background: var(--tinta); opacity: .6; }
+.u-leyenda .k-nada { background: var(--tinta); opacity: .13; }
+@media (max-width: 860px) { .uno-grid { max-width: 100%; } }
+
+/* ---------- «Contra una regla»: el costo de cada método, partido en lo que cuesta cada tipo de error ---------- */
+.reglas-datos { align-items: stretch; gap: 22px; }
+.costos { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: clamp(14px, 2.4vh, 24px); width: min(100%, 680px); margin-left: auto; }
+.costos .cab { display: flex; justify-content: space-between; align-items: baseline; gap: 18px; }
+.costos .nombre { font-size: 15px; font-weight: 500; }
+.costos .costo { font-weight: 728; font-stretch: 151%; font-size: clamp(22px, 2.2vw, 32px); letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+.costos .pista { display: flex; height: 16px; margin-top: 7px; border-radius: 999px; overflow: hidden; background: #16201b12; }
+.costos .seg { display: block; height: 100%; width: var(--w); transform-origin: left center; }
+.costos .esc { background: var(--coral); }
+.costos .fal { background: var(--tinta); opacity: .6; }
+.costos .det { margin-top: 6px; font-size: 13px; color: var(--tinta-suave); }
+.costos .modelo .nombre { font-weight: 728; }
+.costos .modelo .costo { color: var(--coral); }
+.costos .modelo .pista { height: 22px; background: #16201b1f; }
+.r-leyenda { margin: 0; gap: 4px 26px; font-size: 13px; width: min(100%, 680px); margin-left: auto; }
+.r-leyenda i { display: inline-block; width: 22px; height: 10px; border-radius: 999px; flex: none; }
+.r-leyenda .k-esc { background: var(--coral); opacity: 1; }
+.r-leyenda .k-fal { background: var(--tinta); opacity: .6; }
+@media (max-width: 860px) { .costos, .r-leyenda { margin-left: 0; } }
+/* Las barras crecen cuando llega la diapositiva (solo en el escenario; en pantallas chicas se ven siempre) */
+@media (min-width: 861px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
+  .js .diapositiva .costos .seg { transition: transform .9s cubic-bezier(.3, .7, .2, 1); transition-delay: calc(.5s + var(--n) * 130ms); }
+  .js .diapositiva:not([data-estado="activa"]) .costos .seg { transform: scaleX(0); transition-delay: 0s; }
+}
+
+/* ---------- «Lo que no sabe»: auditoría por grupos y límites ---------- */
+.limites-datos { align-items: stretch; gap: 20px; }
+.auditoria { display: flex; flex-direction: column; gap: 10px; width: min(100%, 700px); margin-left: auto; }
+.auditoria h3 { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
+.aud-cab { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 18px; }
+.auditoria .interruptor { width: min(100%, 360px); }
+.auditoria .interruptor button { padding: 7px 10px; font-size: 13px; }
+.aud-sub { font-size: 13px; color: var(--tinta-suave); margin-top: -4px; }
+.lista-limites .mas { padding-left: 16px; font-size: 13px; }
+.lista-limites .mas::before { display: none; }
+.aud { display: flex; flex-direction: column; gap: 7px; margin-top: 4px; }
+.aud-t { font-size: 13px; font-weight: 600; margin-top: 6px; }
+.aud-fila { display: grid; grid-template-columns: minmax(150px, 220px) minmax(0, 1fr) 46px; gap: 14px; align-items: center; }
+.aud-fila .g { display: flex; flex-direction: column; line-height: 1.25; }
+.aud-fila .g b { font-size: 14px; font-weight: 600; }
+.aud-fila .g small { font-size: 12px; color: var(--tinta-suave); }
+.aud-fila .pista { height: 12px; border-radius: 999px; background: #16201b12; overflow: hidden; }
+.aud-fila .seg { display: block; height: 100%; width: var(--w); background: var(--tinta); opacity: .75; border-radius: 999px; transition: width .6s cubic-bezier(.3, .7, .2, 1); }
+.aud-fila .v { font-weight: 728; font-stretch: 151%; font-size: 17px; letter-spacing: -0.02em; text-align: right; font-variant-numeric: tabular-nums; }
+.aud-nota { font-size: 13px; color: var(--tinta-suave); max-width: 64ch; }
+.lista-limites { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 7px; width: min(100%, 700px); margin-left: auto; padding-top: 14px; border-top: 1px solid var(--linea); }
+.lista-limites li { font-size: 13.5px; line-height: 1.4; padding-left: 16px; position: relative; color: var(--tinta-suave); }
+.lista-limites li::before { content: ""; position: absolute; left: 0; top: .5em; width: 8px; height: 8px; border-radius: 50%; background: var(--tinta); opacity: .3; }
+.lista-limites li.importante { color: var(--tinta); font-weight: 600; }
+.lista-limites li.importante::before { background: var(--coral); opacity: 1; }
+@media (max-width: 860px) { .auditoria, .lista-limites { margin-left: 0; } .aud-fila { grid-template-columns: minmax(110px, 160px) minmax(0, 1fr) 40px; } }
+
+/* ---------- «Pruébela» ---------- */
+.acciones { margin-top: 34px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; }
+.boton-grande { display: inline-flex; align-items: center; gap: 14px; padding: 18px 30px 18px 34px; border-radius: 999px; background: var(--tinta); color: var(--papel); text-decoration: none;
+  font-weight: 728; font-stretch: 125%; font-size: 19px; letter-spacing: -0.01em; transition: background .25s ease, transform .25s ease; }
+.boton-grande:hover { background: var(--coral); transform: translateY(-2px); }
+.cierre { align-items: flex-start; }
+.hecho { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 20px; max-width: 520px; margin-left: auto; }
+.hecho li { font-size: clamp(16px, 1.3vw, 19px); line-height: 1.45; color: var(--tinta-suave); padding-top: 18px; border-top: 1px solid var(--linea); }
+.hecho li b { color: var(--tinta); font-weight: 700; }
+@media (max-width: 860px) { .hecho { margin-left: 0; } }
+
 /* ---------- el escenario (pantallas grandes): una sola pantalla fija, las diapositivas cambian en el mismo lugar ---------- */
 @media (min-width: 861px) and (min-height: 600px) {
   .js .escenario { position: relative; height: 100vh; height: 100svh; overflow: hidden; }

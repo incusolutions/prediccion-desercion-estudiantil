@@ -59,6 +59,93 @@
     </div>
   </section>
 
+  <section class="pantalla diapositiva" id="uno-por-uno" data-estado="despues">
+    <div class="pantalla-texto">
+      <h2>Uno<br>por uno</h2>
+      <p class="bajada" id="u-texto">…</p>
+      <p class="nota" id="u-nota"></p>
+    </div>
+    <div class="pantalla-datos uno-datos">
+      <div class="interruptor" id="u-interruptor" data-momento="matricula" role="radiogroup" aria-label="Cuándo se da la alerta">
+        <i class="pulgar" aria-hidden="true"></i>
+        <button type="button" role="radio" aria-checked="true" data-momento="matricula">Al matricularse</button>
+        <button type="button" role="radio" aria-checked="false" data-momento="primer_semestre">Tras el primer semestre</button>
+      </div>
+      <div class="cuadricula uno-grid" id="u-grid" aria-hidden="true"></div>
+      <div class="umbral">
+        <label for="u-umbral">Se avisa si el puntaje es de <output id="u-valor" for="u-umbral">0,25</output> o más</label>
+        <input id="u-umbral" type="range" min="0.02" max="0.98" step="0.01" value="0.25">
+        <button type="button" id="u-elegido" class="enlace-boton">Volver al umbral elegido por costo</button>
+      </div>
+      <dl class="mini" aria-live="polite">
+        <div><dd><b id="u-avisados">0</b></dd><dt id="u-avisados-d">estudiantes con alerta</dt></div>
+        <div><dd><b id="u-escapan">0</b></dd><dt>desertores sin alerta</dt></div>
+        <div><dd><b id="u-costo">0</b></dd><dt id="u-costo-d">costo</dt></div>
+      </dl>
+      <ul class="leyenda u-leyenda" aria-label="Qué significa cada punto">
+        <li><i class="k-si"></i>desertó y se le avisó</li>
+        <li><i class="k-escapa"></i>desertó y se escapó</li>
+        <li><i class="k-falsa"></i>se avisó, no iba a desertar</li>
+        <li><i class="k-nada"></i>ni desertó ni se le avisó</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="pantalla diapositiva" id="reglas" data-estado="despues">
+    <div class="pantalla-texto">
+      <h2>Contra<br>una regla</h2>
+      <p class="bajada" id="r-texto">…</p>
+      <p class="nota" id="r-nota"></p>
+    </div>
+    <div class="pantalla-datos reglas-datos">
+      <ol class="costos" id="costos"></ol>
+      <ul class="leyenda r-leyenda" aria-label="Qué mide cada tramo de la barra">
+        <li><i class="k-esc"></i>desertores que se escapan (cuentan 3 cada uno)</li>
+        <li><i class="k-fal"></i>falsas alarmas (cuentan 1 cada una)</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="pantalla diapositiva" id="limites" data-estado="despues">
+    <div class="pantalla-texto">
+      <h2>Lo que<br>no sabe</h2>
+      <p class="bajada">Un modelo así sirve para decidir a quién ofrecerle apoyo, no para decidir sobre una persona. Estos son sus límites y una revisión de si avisa por igual a todos los grupos.</p>
+      <p class="nota" id="l-fuente"></p>
+    </div>
+    <div class="pantalla-datos limites-datos">
+      <div class="auditoria">
+        <div class="aud-cab">
+          <h3>¿Avisa por igual a todos?</h3>
+          <div class="interruptor" id="l-interruptor" data-momento="matricula" role="radiogroup" aria-label="Qué modelo se revisa">
+            <i class="pulgar" aria-hidden="true"></i>
+            <button type="button" role="radio" aria-checked="true" data-momento="matricula">Al matricularse</button>
+            <button type="button" role="radio" aria-checked="false" data-momento="primer_semestre">Tras el primer semestre</button>
+          </div>
+        </div>
+        <p class="aud-sub">Cada barra: de cada 100 desertores del grupo, a cuántos avisó el modelo.</p>
+        <div class="aud" id="aud" aria-live="polite"></div>
+        <p class="aud-nota" id="aud-nota"></p>
+      </div>
+      <ul class="lista-limites" id="lista-limites"></ul>
+    </div>
+  </section>
+
+  <section class="pantalla diapositiva" id="pruebela" data-estado="despues">
+    <div class="pantalla-texto">
+      <h2>Pruébela</h2>
+      <p class="bajada">Escriba el perfil de un estudiante y vea si el modelo recomendaría una alerta, al matricularse o tras el primer semestre, y qué diría una regla simple.</p>
+      <p class="acciones"><a class="boton-grande" href="app/">Abrir la app <svg viewBox="0 0 12 12" width="16" height="16" aria-hidden="true"><path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a id="repo" href="#" hidden>Código en GitHub</a></p>
+    </div>
+    <div class="pantalla-datos cierre">
+      <ul class="hecho">
+        <li><b>Datos.</b> <span id="c-datos">…</span></li>
+        <li><b>Modelos.</b> Dos modelos de scikit-learn, uno por momento, entrenados con una plantilla propia que revisa fugas de datos y elige el corte de la alerta por costo.</li>
+        <li><b>API.</b> FastAPI con cinco rutas: evaluar un perfil, las opciones del formulario, las cifras del modelo, los estudiantes de la prueba y una de salud.</li>
+        <li><b>Esta página.</b> HTML, CSS y JavaScript sin librerías; el fondo es un shader de WebGL. Ninguna cifra está escrita a mano: todas se leen de la API.</li>
+      </ul>
+    </div>
+  </section>
+
 </main>
 <script src="proyecto.js"></script>
 </body>
