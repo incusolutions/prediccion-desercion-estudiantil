@@ -1,0 +1,24 @@
+# Lo que Docker NO debe enviar al construir la imagen.
+# La API solo necesita api/, web/, plantilla/, opciones.py y los dos modelos que usa (desercion_a_sin_beca y desercion_b).
+
+# Control de versiones y entornos
+.git
+.gitignore
+.venv
+
+# Datos de entrenamiento: la API no los lee (las cifras ya están en modelos/resumen.json)
+datos
+
+# Para entrenar y comparar: no se usa al servir
+configs
+experimentos
+carga.py
+
+# El modelo con beca no se usa (la imagen copia por nombre los dos que sí), y el registro de entrenamientos tampoco
+modelos/desercion_a
+modelos/registro.csv
+
+# Archivos que genera el sistema
+**/__pycache__
+.pytest_cache
+.DS_Store
