@@ -139,7 +139,7 @@
     <div class="pantalla-datos cierre">
       <ul class="hecho">
         <li><b>Datos.</b> <span id="c-datos">…</span></li>
-        <li><b>Modelos.</b> Dos modelos de scikit-learn, uno por momento, entrenados con una plantilla propia que revisa fugas de datos y elige el corte de la alerta por costo.</li>
+        <li><b>Modelos.</b> Dos modelos de scikit-learn, uno por momento. Cada alerta se mide con estudiantes que el modelo nunca vio, y el corte se elige según cuánto cuesta cada tipo de error.</li>
         <li><b>API.</b> FastAPI con cinco rutas: evaluar un perfil, las opciones del formulario, las cifras del modelo, los estudiantes de la prueba y una de salud.</li>
         <li><b>Esta página.</b> HTML, CSS y JavaScript sin librerías; el fondo es un shader de WebGL. Ninguna cifra está escrita a mano: todas se leen de la API.</li>
       </ul>
