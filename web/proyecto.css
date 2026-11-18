@@ -40,14 +40,6 @@
 /* ---------- «Antes y después»: un interruptor de dos posiciones y 100 puntos que cambian de color ---------- */
 .nota { margin-top: 18px; max-width: 46ch; font-size: 14px; color: var(--tinta-suave); }
 .ad-datos { align-items: flex-start; gap: 34px; }
-.interruptor { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: 999px; border: 1px solid var(--linea); background: #ffffff55;
-  backdrop-filter: blur(8px); width: min(100%, 520px); }
-.interruptor button { position: relative; z-index: 1; padding: 11px 14px; border: 0; background: none; border-radius: 999px; cursor: pointer; font: inherit; font-size: 15px;
-  font-weight: 600; color: var(--tinta-suave); transition: color .35s ease; }
-.interruptor button[aria-checked="true"] { color: var(--papel); }
-.interruptor .pulgar { position: absolute; z-index: 0; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 999px; background: var(--tinta);
-  transition: transform .5s cubic-bezier(.5, 0, .2, 1); }
-.interruptor[data-momento="primer_semestre"] .pulgar { transform: translateX(100%); }
 .ad-cuerpo { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: clamp(28px, 4vw, 56px); align-items: center; width: 100%; }
 .cien { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 8px; }
 .cien i { display: block; aspect-ratio: 1; border-radius: 50%; background: var(--tinta); opacity: .16; transition: background .5s ease, opacity .5s ease; transition-delay: calc(var(--i) * 8ms); }

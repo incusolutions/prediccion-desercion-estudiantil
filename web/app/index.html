@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pruebe un perfil · Alerta temprana</title>
+<meta name="description" content="Escriba el perfil de un estudiante y vea si el modelo recomendaría una alerta de apoyo, y qué diría una regla simple. Ejemplo educativo con datos de una universidad de Portugal; no se guarda nada.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wdth,wght@25..151,1..1000&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../comun.css">
+<link rel="stylesheet" href="estilos.css">
+<script src="../fondo.js"></script>
+</head>
+<body>
+<header class="nav" id="nav">
+  <a class="nav-marca" href="../">emilio dev</a>
+  <nav class="nav-pildoras" aria-label="Principal">
+    <a href="../">Home</a>
+    <a href="./" aria-current="page">App</a>
+  </nav>
+  <a class="nav-accion" href="../#limites">Sus límites <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</header>
+
+<main class="app" id="app" data-momento="matricula">
+  <section class="formulario" aria-label="El perfil del estudiante">
+    <h1>Pruebe un perfil</h1>
+    <p class="intro">Mueva los controles: el resultado cambia al instante. Nada de lo que escriba se guarda.</p>
+    <p class="pista" id="pista"></p>
+
+    <div class="ejemplos" id="ejemplos" aria-label="Ejemplos para probar">
+      <span>Ejemplos:</span>
+    </div>
+
+    <div class="interruptor" id="interruptor" data-momento="matricula" role="radiogroup" aria-label="Cuándo se da la alerta">
+      <i class="pulgar" aria-hidden="true"></i>
+      <button type="button" role="radio" aria-checked="true" data-momento="matricula">Al matricularse</button>
+      <button type="button" role="radio" aria-checked="false" data-momento="primer_semestre">Tras el primer semestre</button>
+    </div>
+
+    <form id="formulario" autocomplete="off" novalidate>
+      <fieldset>
+        <legend>La matrícula</legend>
+        <label class="campo ancho">Carrera<select id="carrera" name="carrera"></select></label>
+        <label class="campo ancho">Forma de ingreso<select id="forma_ingreso" name="forma_ingreso"></select></label>
+        <label class="campo ancho">Estudios previos<select id="estudios_previos" name="estudios_previos"></select></label>
+        <label class="campo">Nota de los estudios previos <output for="nota_estudios_previos"></output>
+          <input type="range" id="nota_estudios_previos" name="nota_estudios_previos" min="95" max="190" step="1"></label>
+        <label class="campo">Nota de admisión <output for="nota_admision"></output>
+          <input type="range" id="nota_admision" name="nota_admision" min="95" max="190" step="1"></label>
+        <label class="campo">Edad al matricularse <output for="edad"></output>
+          <input type="range" id="edad" name="edad" min="17" max="70" step="1"></label>
+        <label class="campo">Preferencia con que pidió la carrera <output for="orden_preferencia"></output>
+          <input type="range" id="orden_preferencia" name="orden_preferencia" min="0" max="9" step="1"></label>
+      </fieldset>
+
+      <fieldset class="solo-b">
+        <legend>El primer semestre</legend>
+        <label class="interr"><input type="checkbox" id="beca" name="beca"><span class="pastilla" aria-hidden="true"></span>Tiene beca</label>
+        <label class="interr"><input type="checkbox" id="deudor" name="deudor"><span class="pastilla" aria-hidden="true"></span>Tiene deudas con la universidad</label>
+        <label class="interr"><input type="checkbox" id="matricula_al_dia" name="matricula_al_dia"><span class="pastilla" aria-hidden="true"></span>Tiene la matrícula al día</label>
+        <label class="campo">Materias inscritas <output for="sem1_inscritas"></output>
+          <input type="range" id="sem1_inscritas" name="sem1_inscritas" min="0" max="26" step="1"></label>
+        <label class="campo">Materias aprobadas <output for="sem1_aprobadas"></output>
+          <input type="range" id="sem1_aprobadas" name="sem1_aprobadas" min="0" max="26" step="1"></label>
+        <label class="campo">Materias convalidadas <output for="sem1_convalidadas"></output>
+          <input type="range" id="sem1_convalidadas" name="sem1_convalidadas" min="0" max="20" step="1"></label>
+        <label class="campo">Evaluaciones presentadas <output for="sem1_evaluaciones"></output>
+          <input type="range" id="sem1_evaluaciones" name="sem1_evaluaciones" min="0" max="45" step="1"></label>
+        <label class="campo">Materias sin evaluación <output for="sem1_sin_evaluacion"></output>
+          <input type="range" id="sem1_sin_evaluacion" name="sem1_sin_evaluacion" min="0" max="12" step="1"></label>
+        <label class="campo">Nota promedio del semestre (0 a 20) <output for="sem1_nota"></output>
+          <input type="range" id="sem1_nota" name="sem1_nota" min="0" max="18.9" step="0.1"></label>
+      </fieldset>
+    </form>
+  </section>
+
+  <aside class="resultado" id="resultado" aria-live="polite" aria-label="Resultado">
+    <div class="semaforo" id="semaforo" data-estado="espera">
+      <i class="luz" aria-hidden="true"></i>
+      <div>
+        <h2 id="r-titulo">Calculando…</h2>
+        <p id="r-sub"></p>
+      </div>
+    </div>
+    <div class="medidor" id="medidor" hidden>
+      <div class="m-cabeza"><span>Puntaje del modelo para este perfil</span><b id="m-puntaje">0</b></div>
+      <div class="m-escala" id="m-escala" aria-hidden="true">
+        <div class="m-barras" id="m-barras"></div>
+        <i class="m-corte" id="m-corte"><span id="m-corte-t"></span></i>
+        <i class="m-perfil" id="m-perfil"></i>
+      </div>
+      <div class="m-ejes" aria-hidden="true"><span>0</span><span>1</span></div>
+      <p class="m-texto" id="m-texto"></p>
+    </div>
+    <div class="valor" id="r-valor" hidden>
+      <p class="valor-t">Qué tan confiable es este modelo, medido con estudiantes que nunca vio:</p>
+      <p><b id="r-acierto">0</b> de cada 100 alertas eran estudiantes que de verdad iban a desertar.</p>
+      <p><b id="r-detecta">0</b> de cada 100 desertores recibieron alerta.</p>
+    </div>
+    <div class="regla" id="regla" hidden>
+      <p class="regla-t" id="regla-t"></p>
+      <p class="regla-d" id="regla-d"></p>
+      <p class="regla-v" id="regla-v"></p>
+    </div>
+    <ul class="avisos" id="avisos"></ul>
+  </aside>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
