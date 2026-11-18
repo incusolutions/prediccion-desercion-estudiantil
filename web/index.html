@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alerta temprana de deserción estudiantil</title>
+<meta name="description" content="Un modelo de machine learning que avisa si conviene ofrecer apoyo a un estudiante, al matricularse o tras el primer semestre. Ejemplo educativo con datos de una universidad de Portugal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wdth,wght@25..151,1..1000&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="comun.css">
+<link rel="stylesheet" href="proyecto.css">
+<script src="fondo.js"></script>
+<script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+<header class="nav" id="nav">
+  <a class="nav-marca" href="./">emilio dev</a>
+  <nav class="nav-pildoras" aria-label="Principal">
+    <a href="./" aria-current="page">Home</a>
+    <a href="app/">App</a>
+  </nav>
+  <a class="nav-accion" href="app/">Probar la app <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</header>
+<main class="hoja escenario">
+
+  <header class="pantalla diapositiva portada" data-estado="activa">
+    <div class="pantalla-texto">
+      <h1>Alerta temprana</h1>
+      <p class="bajada">¿A quién ayudar antes de que se vaya? Un modelo de machine learning que, con los datos de un estudiante, avisa si conviene ofrecerle apoyo: al matricularse o tras el primer semestre.</p>
+      <p class="hecho-con">Ejemplo educativo con datos de una universidad de Portugal. Hecho con Python, scikit-learn y FastAPI.</p>
+    </div>
+    <div class="pantalla-datos">
+      <div class="cuadricula" id="cuadricula" role="img" aria-label="Un punto por cada estudiante de la prueba"></div>
+      <ul class="leyenda" id="leyenda"></ul>
+    </div>
+  </header>
+
+  <section class="pantalla diapositiva" id="antes-despues" data-estado="despues">
+    <div class="pantalla-texto">
+      <h2>Antes<br>y después</h2>
+      <p class="bajada" id="ad-texto">…</p>
+      <p class="nota" id="ad-nota"></p>
+    </div>
+    <div class="pantalla-datos ad-datos">
+      <div class="interruptor" id="interruptor" data-momento="matricula" role="radiogroup" aria-label="Cuándo se da la alerta">
+        <i class="pulgar" aria-hidden="true"></i>
+        <button type="button" role="radio" aria-checked="true" data-momento="matricula">Al matricularse</button>
+        <button type="button" role="radio" aria-checked="false" data-momento="primer_semestre">Tras el primer semestre</button>
+      </div>
+      <div class="ad-cuerpo">
+        <div class="cien" id="cien" aria-hidden="true"></div>
+        <dl class="cifras" aria-live="polite">
+          <div><dd class="grande"><b id="ad-acierto">0</b></dd><dt>de cada 100 alertas eran estudiantes que de verdad iban a desertar</dt></div>
+          <div><dd><b id="ad-falsas">0</b></dd><dt>falsas alarmas: se avisó a quien no iba a desertar</dt></div>
+          <div><dd><b id="ad-detectados">0</b><span id="ad-de"></span></dd><dt>desertores recibieron alerta</dt></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+</main>
+<script src="proyecto.js"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+/* La página del proyecto: un escenario con varias diapositivas (en pantallas grandes); una debajo de otra en las pequeñas. */
+.hoja { position: relative; z-index: 2; width: 100%; padding: 0 var(--margen-lado); display: flex; flex-direction: column; }
+.pantalla { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(32px, 5vw, 80px); align-items: center;
+  min-height: 100svh; padding-block: calc(var(--nav-desplazo) + var(--alto-nav) + 24px) 40px; }
+/* Títulos: la fuente en su ancho máximo y muy gruesa (es un eje de la propia fuente, no otra tipografía). */
+.pantalla :is(h1, h2) { text-wrap: balance; font-size: clamp(40px, 5.4vw, 88px); font-weight: 728; font-stretch: 151%; letter-spacing: -0.03em; line-height: .98; }
+.bajada { margin-top: 22px; max-width: 46ch; font-size: clamp(17px, 1.35vw, 20px); color: var(--tinta-suave); }
+.hecho-con { margin-top: 28px; font-size: 14px; color: var(--tinta-suave); }
+.pantalla-datos { display: flex; flex-direction: column; align-items: flex-end; min-width: 0; }
+
+/* ---------- portada: un punto por cada estudiante de la prueba ---------- */
+.cuadricula { display: grid; grid-template-columns: repeat(33, minmax(0, 1fr)); gap: clamp(3px, .45vw, 7px); width: 100%; max-width: 760px; }
+.p { display: block; aspect-ratio: 1; border-radius: 50%; background: var(--tinta); opacity: .16; }
+.p.desercion { background: var(--coral); opacity: 1; }
+.leyenda { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 22px 0 0; padding: 0; width: 100%; max-width: 760px; font-size: 15px; color: var(--tinta-suave); }
+.leyenda li { display: flex; align-items: center; gap: 10px; list-style: none; }
+.leyenda b { color: var(--tinta); font-weight: 700; font-variant-numeric: tabular-nums; }
+.leyenda i { width: 12px; height: 12px; border-radius: 50%; background: var(--tinta); opacity: .3; }
+.leyenda .coral i { background: var(--coral); opacity: 1; }
+.error-datos { grid-column: 1 / -1; color: var(--tinta-suave); }
+
+.puntos { display: none; }
+
+@keyframes aparece { from { opacity: 0; transform: scale(.2); } }
+@keyframes enciende { from { background: var(--tinta); opacity: .16; } to { background: var(--coral); opacity: 1; } }
+/* El único momento animado de la portada: los puntos aparecen en diagonal y, al terminar, se encienden los que desertaron. */
+@media (prefers-reduced-motion: no-preference) {
+  .cuadricula .p { animation: aparece .55s cubic-bezier(.2, .8, .3, 1) calc(var(--col) * 16ms + var(--fila) * 22ms) both; }
+  .cuadricula .p.desercion { background: var(--tinta); opacity: .16;
+    animation: aparece .55s cubic-bezier(.2, .8, .3, 1) calc(var(--col) * 16ms + var(--fila) * 22ms) both,
+               enciende .7s ease calc(1.6s + var(--orden) * 5ms) both; }
+  .leyenda { animation: aparece .6s ease 3.8s both; }
+}
+
+@media (max-width: 860px) {
+  .pantalla { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-block: calc(var(--alto-nav) + 28px) 40px; }
+  .pantalla-datos { align-items: stretch; }
+}
+
+/* ---------- «Antes y después»: un interruptor de dos posiciones y 100 puntos que cambian de color ---------- */
+.nota { margin-top: 18px; max-width: 46ch; font-size: 14px; color: var(--tinta-suave); }
+.ad-datos { align-items: flex-start; gap: 34px; }
+.interruptor { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: 999px; border: 1px solid var(--linea); background: #ffffff55;
+  backdrop-filter: blur(8px); width: min(100%, 520px); }
+.interruptor button { position: relative; z-index: 1; padding: 11px 14px; border: 0; background: none; border-radius: 999px; cursor: pointer; font: inherit; font-size: 15px;
+  font-weight: 600; color: var(--tinta-suave); transition: color .35s ease; }
+.interruptor button[aria-checked="true"] { color: var(--papel); }
+.interruptor .pulgar { position: absolute; z-index: 0; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 999px; background: var(--tinta);
+  transition: transform .5s cubic-bezier(.5, 0, .2, 1); }
+.interruptor[data-momento="primer_semestre"] .pulgar { transform: translateX(100%); }
+.ad-cuerpo { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: clamp(28px, 4vw, 56px); align-items: center; width: 100%; }
+.cien { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 8px; }
+.cien i { display: block; aspect-ratio: 1; border-radius: 50%; background: var(--tinta); opacity: .16; transition: background .5s ease, opacity .5s ease; transition-delay: calc(var(--i) * 8ms); }
+.cien i.si { background: var(--coral); opacity: 1; }
+.cifras { margin: 0; display: flex; flex-direction: column; gap: 22px; }
+.cifras > div { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 18px; align-items: baseline; }
+.cifras dd { margin: 0; font-weight: 728; font-stretch: 151%; font-size: clamp(30px, 3vw, 46px); letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+.cifras dd.grande { font-size: clamp(44px, 5vw, 76px); color: var(--coral); }
+.cifras dd span { font-size: .5em; font-weight: 600; letter-spacing: 0; color: var(--tinta-suave); margin-left: .35em; }
+.cifras dt { font-size: 15px; line-height: 1.35; color: var(--tinta-suave); max-width: 26ch; }
+@media (max-width: 860px) { .ad-cuerpo { grid-template-columns: 1fr; } .cien { max-width: 300px; } }
+
+/* ---------- el escenario (pantallas grandes): una sola pantalla fija, las diapositivas cambian en el mismo lugar ---------- */
+@media (min-width: 861px) and (min-height: 600px) {
+  .js .escenario { position: relative; height: 100vh; height: 100svh; overflow: hidden; }
+  .js .diapositiva { position: absolute; inset: 0; min-height: 0; padding-inline: var(--margen-lado); visibility: hidden; pointer-events: none; transition: visibility 0s .6s; }
+  .js .diapositiva[data-estado="activa"] { visibility: visible; pointer-events: auto; transition-delay: 0s; }
+  .js .diapositiva > * { transition: opacity .6s ease, transform .7s cubic-bezier(.2, .7, .2, 1); }
+  .js .diapositiva[data-estado="antes"] > * { opacity: 0; transform: translateY(-44px); }
+  .js .diapositiva[data-estado="despues"] > * { opacity: 0; transform: translateY(44px); }
+  .js .diapositiva[data-estado="activa"] > :nth-child(2) { transition-delay: .12s; }
+
+  .puntos { display: flex; flex-direction: column; gap: 14px; position: fixed; right: calc(var(--margen-lado) / 2 - 6px); top: 50%; transform: translateY(-50%); z-index: 900; }
+  .puntos button { width: 11px; height: 11px; padding: 0; border-radius: 50%; border: 1px solid var(--tinta-suave); background: transparent; cursor: pointer; }
+  .puntos button[aria-current="true"] { background: var(--tinta); border-color: var(--tinta); }
+}
+@media (prefers-reduced-motion: reduce) { .js .diapositiva > * { transition: none; } }

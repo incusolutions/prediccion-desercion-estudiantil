@@ -1,0 +1,50 @@
+/* Tema compartido por la página del proyecto y la app: papel claro verdoso con un degradado que fluye (ver fondo.js), tinta casi negra.
+   Dos colores con significado y nada más: coral = desertó / alerta, verde = se graduó. Una sola familia (Google Sans Flex, con eje de ancho). */
+:root {
+  color-scheme: light;
+  --papel: #e9ebe3;
+  --tinta: #16201b;
+  --tinta-suave: #56645b;
+  --linea: #16201b33;
+  --coral: #e5503f;
+  --verde: #1f6b52;
+  --alto-nav: 64px;
+  --margen-lado: clamp(24px, 4vw, 64px);
+  --nav-desplazo: 50px;
+}
+
+/* Entre la página y la app las pantallas se disuelven una en la otra; la barra tiene su propio nombre y no se mueve. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .8s; animation-timing-function: ease; }
+  ::view-transition-old(nav), ::view-transition-new(nav) { animation-duration: .8s; }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--papel); color: var(--tinta); font-family: "Google Sans Flex", system-ui, sans-serif; font-size: 17px; line-height: 1.55; }
+h1, h2, h3 { line-height: 1.05; margin: 0; font-weight: 400; }
+p { margin: 0; }
+a { color: var(--verde); text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--verde); outline-offset: 3px; }
+
+/* ---------- fondo (lo crea fondo.js): el degradado y encima el grano ---------- */
+#fondo { position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; }
+.grano { position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: .22; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .1  0 0 0 0 .13  0 0 0 0 .11  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+
+/* ---------- barra superior ---------- */
+.nav { view-transition-name: nav; position: fixed; inset: var(--nav-desplazo) 0 auto 0; z-index: 1000; height: var(--alto-nav); padding: 0 var(--margen-lado);
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+.nav-marca { justify-self: start; font-weight: 700; font-size: 19px; letter-spacing: -0.01em; color: var(--tinta); text-decoration: none; }
+.nav-pildoras { display: flex; gap: 4px; padding: 4px; border-radius: 999px; border: 1px solid var(--linea); background: #ffffff55; backdrop-filter: blur(8px); }
+.nav-pildoras a { padding: 6px 20px; border-radius: 999px; font-size: 15px; font-weight: 600; color: var(--tinta-suave); text-decoration: none; }
+.nav-pildoras a:hover { background: #16201b14; color: var(--tinta); }
+.nav-pildoras a[aria-current="page"] { background: var(--tinta); color: var(--papel); }
+.nav-accion { justify-self: end; display: inline-flex; align-items: center; gap: 10px; padding: 9px 18px 9px 22px; border-radius: 999px;
+  border: 1px solid var(--tinta); color: var(--tinta); text-decoration: none; font-weight: 600; font-size: 15px; }
+.nav-accion:hover { background: var(--tinta); color: var(--papel); }
+
+@media (max-width: 700px) { .nav-accion { display: none; } :root { --nav-desplazo: 0px; } .nav { grid-template-columns: auto 1fr; gap: 12px; } .nav-pildoras { justify-self: end; } }
+@media (max-width: 860px) { :root { --margen-lado: 16px; } }
+@media (max-width: 480px) { .nav-marca { font-size: 15px; } .nav-pildoras a { padding: 6px 12px; font-size: 14px; } }
