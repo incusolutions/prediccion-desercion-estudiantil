@@ -91,6 +91,17 @@ for clave, nombre in MODELOS.items():
                            (f"Aprobó {mejor} materias o menos (corte elegido con el entrenamiento)", a <= mejor)]:
             resumen["reglas_b"].append({"regla": nom, **conteo(regla.values, yp)})
 
+# Cobertura de los datos: cuántos estudiantes hay por categoría y qué edades aparecen en cada forma de ingreso. La API la usa para avisar
+# cuando un perfil es raro o no existe en los datos (el modelo no aprendió nada fiable de esos casos). Son conteos, no datos de nadie.
+todos = carga._leer()
+resumen["cobertura"] = {
+    "estudiantes": int(len(todos)),
+    "carrera": {int(k): int(v) for k, v in todos["Course"].value_counts().items()},
+    "forma_ingreso": {int(k): int(v) for k, v in todos["Application mode"].value_counts().items()},
+    "estudios_previos": {int(k): int(v) for k, v in todos["Previous qualification"].value_counts().items()},
+    "edad_por_forma_ingreso": {int(k): [int(g["Age at enrollment"].min()), int(g["Age at enrollment"].max())] for k, g in todos.groupby("Application mode")},
+}
+
 (RAIZ / "modelos" / "resumen.json").write_text(json.dumps(resumen, ensure_ascii=False, indent=1), encoding="utf-8")
 # Un estudiante por posición: lo que pasó de verdad (1 = desertó) y el puntaje de cada modelo. Sin nombres ni datos personales.
 prueba = {"umbral_a": resumen["modelos"]["a"]["umbral"], "umbral_b": resumen["modelos"]["b"]["umbral"],

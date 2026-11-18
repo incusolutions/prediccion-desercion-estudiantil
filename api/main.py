@@ -33,7 +33,8 @@ import opciones as O  # noqa: E402
 
 MODELOS = {"matricula": ("a", "desercion_a_sin_beca"), "primer_semestre": ("b", "desercion_b")}
 NOCTURNAS = {8014, 9991}                       # las dos carreras nocturnas: en el archivo son las únicas con asistencia diurna 0
-SIN_MATERIAS_INSCRITAS = 152                   # estudiantes de los 3.630 del archivo con 0 materias inscritas en el primer semestre
+POCOS_EN_LOS_DATOS = 30                        # menos estudiantes que esto en una categoría: el modelo casi no aprendió de ese caso
+SIN_MATERIAS_INSCRITAS = 152                  # estudiantes de los 3.630 del archivo con 0 materias inscritas en el primer semestre
 FUENTE = {"nombre": "Predict Students' Dropout and Academic Success (UCI, id 697)", "licencia": "CC BY 4.0",
           "doi": "https://doi.org/10.24432/C5MC89",
           "articulo": "Realinho, Machado, Baptista y Martins (2022). Data 7(11):146. https://doi.org/10.3390/data7110146",
@@ -144,6 +145,8 @@ class Evaluacion(BaseModel):
     corte: float = Field(description="El corte (umbral) de la alerta de este modelo, elegido por costo")
     valor: Valor = Field(description="Qué tan confiable es una alerta de este modelo (medido en la prueba)")
     regla_simple: ReglaSimple | None = Field(default=None, description="Lo que diría una regla simple (solo en primer_semestre)")
+    fuera_de_los_datos: list[str] = Field(default=[], description="Por qué este perfil es raro o no existe en los datos con que aprendió el modelo (vacío si es un perfil común): "
+                                                                     "en esos casos el resultado es poco fiable")
     avisos: list[str]
 
 
@@ -157,6 +160,52 @@ async def datos_invalidos(_request: Request, error: RequestValidationError):
 
 def valor(m):
     return Valor(de_cada_100_alertas_acertadas=round(100 * m["precision"]), de_cada_100_desertores_detectados=round(100 * m["recall"]))
+
+
+def perfil_raro(p: Perfil) -> list[str]:
+    """Avisos de un perfil que el modelo casi no vio o que no existe en los datos: ahí no aprendió nada fiable y el resultado es una adivinanza.
+    Usa solo conteos de los datos de entrenamiento (modelos/resumen.json), nunca datos de quien escribe."""
+    cob = estado["resumen"]["cobertura"]
+    plural = lambda n: "un solo estudiante" if n == 1 else f"solo {n} estudiantes"
+    avisos = []
+    n_ingreso = cob["forma_ingreso"].get(str(p.forma_ingreso), 0)
+    rango = cob["edad_por_forma_ingreso"].get(str(p.forma_ingreso))
+    if rango and n_ingreso >= POCOS_EN_LOS_DATOS and not (rango[0] <= p.edad <= rango[1]):
+        avisos.append(f"En los datos, quienes ingresaron por «{O.FORMA_DE_INGRESO[p.forma_ingreso]}» tenían entre {rango[0]} y {rango[1]} años: con {p.edad} años "
+                      f"este perfil no existe en los datos y el resultado es casi una adivinanza.")
+    for clave, tabla, codigo, que in [("carrera", O.CARRERA, p.carrera, "la carrera"), ("forma_ingreso", O.FORMA_DE_INGRESO, p.forma_ingreso, "la forma de ingreso"),
+                                      ("estudios_previos", O.ESTUDIOS_PREVIOS, p.estudios_previos, "los estudios previos")]:
+        n = cob[clave].get(str(codigo), 0)
+        if n < POCOS_EN_LOS_DATOS:
+            avisos.append(f"En los datos hay {plural(n)} con {que} «{tabla[codigo]}»: el modelo casi no aprendió de este caso.")
+    return avisos
+
+
+NOTA_MINIMA_CON_APROBADAS = 9.8                # la nota más baja, en los datos, de quien aprobó alguna materia
+
+
+def perfil_incoherente(p: Perfil) -> list[str]:
+    """Combinaciones del primer semestre que NUNCA ocurren en los datos (se comprobó contra los 3.630 estudiantes: cero casos).
+    Solo se avisa de relaciones que se cumplen siempre; otras que parecen lógicas (como «sin evaluaciones, todas sin evaluar») sí se rompen."""
+    a, e, i, s, nota = p.sem1_aprobadas, p.sem1_evaluaciones, p.sem1_inscritas, p.sem1_sin_evaluacion, p.sem1_nota
+    coma = lambda x: f"{x:.1f}".replace(".", ",")
+    avisos = []
+    if a > e:
+        presentadas = "ninguna evaluación presentada" if e == 0 else f"solo {e} evaluaciones presentadas"
+        avisos.append(f"Hay {a} materias aprobadas pero {presentadas}: en los datos nunca hay más materias aprobadas que evaluaciones.")
+    if s > i:
+        avisos.append(f"Hay {s} materias sin evaluación pero solo {i} inscritas: no puede haber más materias sin evaluar que inscritas.")
+    if i == 0 and e > 0:
+        avisos.append("Sin materias inscritas no hay evaluaciones presentadas: en los datos nunca ocurre.")
+    if i > 0 and s == i and a > 0:
+        avisos.append("Si todas las materias inscritas están sin evaluación no puede haber materias aprobadas: en los datos nunca ocurre.")
+    if nota > 0 and a == 0:
+        avisos.append(f"Una nota promedio de {coma(nota)} sin ninguna materia aprobada: en los datos, sin aprobadas la nota siempre es 0.")
+    if nota == 0 and a > 0:
+        avisos.append("Con materias aprobadas la nota promedio nunca es 0 en los datos.")
+    if 0 < nota < NOTA_MINIMA_CON_APROBADAS and a > 0:
+        avisos.append(f"Con materias aprobadas, la nota promedio más baja que aparece en los datos es {coma(NOTA_MINIMA_CON_APROBADAS)}.")
+    return avisos
 
 
 # ---------------------------------------------------------------------------------------------- rutas
@@ -173,6 +222,7 @@ def evaluar(p: Perfil):
     puntaje = float(m["pipe"].predict_proba(fila)[0, 1])
     alerta = puntaje >= m["umbral"]
 
+    fuera = perfil_raro(p) + (perfil_incoherente(p) if p.momento == "primer_semestre" else [])
     avisos = []
     if not (95 <= p.nota_admision <= 190) or not (95 <= p.nota_estudios_previos <= 190):
         avisos.append("Una de las notas está fuera del rango de los datos (95 a 190): el modelo no vio casos así.")
@@ -189,7 +239,7 @@ def evaluar(p: Perfil):
         regla = ReglaSimple(regla=corte["regla"], alerta=p.sem1_aprobadas < p.sem1_inscritas / 2, valor=valor(corte))
     avisos.append("Ejemplo educativo con datos de Portugal: no sirve para decidir sobre una persona. No se guarda nada de lo que escribe.")
     return Evaluacion(momento=p.momento, alerta=alerta, puntaje=round(puntaje, 4), corte=m["umbral"], valor=valor(r["modelos"][MODELOS[p.momento][0]]),
-                      regla_simple=regla, avisos=avisos)
+                      regla_simple=regla, fuera_de_los_datos=fuera, avisos=avisos)
 
 
 @app.get("/api/opciones", summary="Listas para el formulario")
