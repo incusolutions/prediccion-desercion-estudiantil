@@ -2,4 +2,9 @@ datos/
 .venv/
 __pycache__/
 .DS_Store
-modelos/
+# Modelos: solo entran los dos que usa la API (pesan ~3,3 MB) y sus cifras; el resto se queda fuera
+modelos/*
+!modelos/desercion_a_sin_beca/
+!modelos/desercion_b/
+!modelos/resumen.json
+!modelos/puntajes_prueba.json

@@ -1,0 +1,217 @@
+{
+  "nombre": "desercion_b",
+  "tipo": "clasificacion",
+  "subtipo": "binaria",
+  "objetivo": "desertor",
+  "positivo": null,
+  "modelo": "logística",
+  "metrica": "average_precision",
+  "ajuste": null,
+  "umbral": 0.34,
+  "columnas": {
+    "numericas": [
+      "Application mode",
+      "Application order",
+      "Course",
+      "Daytime/evening attendance",
+      "Previous qualification",
+      "Previous qualification (grade)",
+      "Admission grade",
+      "Scholarship holder",
+      "Age at enrollment",
+      "Debtor",
+      "Tuition fees up to date",
+      "Curricular units 1st sem (credited)",
+      "Curricular units 1st sem (enrolled)",
+      "Curricular units 1st sem (evaluations)",
+      "Curricular units 1st sem (approved)",
+      "Curricular units 1st sem (grade)",
+      "Curricular units 1st sem (without evaluations)"
+    ],
+    "categoricas": [
+      "Application mode",
+      "Course",
+      "Previous qualification"
+    ]
+  },
+  "entradas_crudas": [
+    "Application mode",
+    "Application order",
+    "Course",
+    "Daytime/evening attendance",
+    "Previous qualification",
+    "Previous qualification (grade)",
+    "Admission grade",
+    "Scholarship holder",
+    "Age at enrollment",
+    "Debtor",
+    "Tuition fees up to date",
+    "Curricular units 1st sem (credited)",
+    "Curricular units 1st sem (enrolled)",
+    "Curricular units 1st sem (evaluations)",
+    "Curricular units 1st sem (approved)",
+    "Curricular units 1st sem (grade)",
+    "Curricular units 1st sem (without evaluations)"
+  ],
+  "excluidas": [
+    "Gender",
+    "Marital status",
+    "Nacionality",
+    "International"
+  ],
+  "comparacion": {
+    "línea base": {
+      "average_precision": 0.3915,
+      "average_precision_desv": 0.0008,
+      "roc_auc": 0.5,
+      "roc_auc_desv": 0.0,
+      "recall": 0.0,
+      "recall_desv": 0.0,
+      "precision": 0.0,
+      "precision_desv": 0.0,
+      "f1": 0.0,
+      "f1_desv": 0.0
+    },
+    "logística": {
+      "average_precision": 0.9263,
+      "average_precision_desv": 0.0069,
+      "roc_auc": 0.9304,
+      "roc_auc_desv": 0.0081,
+      "recall": 0.7995,
+      "recall_desv": 0.0312,
+      "precision": 0.8886,
+      "precision_desv": 0.0157,
+      "f1": 0.8414,
+      "f1_desv": 0.0209
+    },
+    "bosque": {
+      "average_precision": 0.9227,
+      "average_precision_desv": 0.0075,
+      "roc_auc": 0.927,
+      "roc_auc_desv": 0.0088,
+      "recall": 0.7854,
+      "recall_desv": 0.012,
+      "precision": 0.9029,
+      "precision_desv": 0.0106,
+      "f1": 0.8401,
+      "f1_desv": 0.0107
+    },
+    "boosting": {
+      "average_precision": 0.9218,
+      "average_precision_desv": 0.0094,
+      "roc_auc": 0.9238,
+      "roc_auc_desv": 0.0087,
+      "recall": 0.7942,
+      "recall_desv": 0.0239,
+      "precision": 0.8787,
+      "precision_desv": 0.0193,
+      "f1": 0.8341,
+      "f1_desv": 0.0172
+    }
+  },
+  "evaluacion_final": {
+    "umbral_0.5": {
+      "umbral": 0.5,
+      "tn": 405,
+      "fp": 37,
+      "fn": 38,
+      "tp": 246,
+      "recall": 0.8661971830985915,
+      "precision": 0.8692579505300353,
+      "costo": 151
+    },
+    "umbral_elegido": {
+      "umbral": 0.34,
+      "tn": 378,
+      "fp": 64,
+      "fn": 27,
+      "tp": 257,
+      "recall": 0.9049295774647887,
+      "precision": 0.8006230529595015,
+      "costo": 145
+    },
+    "costo_sin_modelo": 852,
+    "roc_auc": 0.9507998215537569,
+    "average_precision": 0.9463006449231772
+  },
+  "intervalo": null,
+  "filas": {
+    "entrenamiento": 2904,
+    "prueba": 726
+  },
+  "datos": {
+    "filas": 3630,
+    "firma": "4666cbcb3e12583d"
+  },
+  "duplicadas_quitadas": 0,
+  "reparto": "aleatorio",
+  "pliegues": 5,
+  "semilla": 42,
+  "config": {
+    "leer": {},
+    "muestra": null,
+    "quitar_duplicados": false,
+    "derivar": null,
+    "excluir": [
+      "Gender",
+      "Marital status",
+      "Nacionality",
+      "International"
+    ],
+    "numericas": null,
+    "categoricas": [
+      "Application mode",
+      "Course",
+      "Previous qualification"
+    ],
+    "ordinales": {},
+    "logaritmo": [],
+    "fechas": [],
+    "positivo": null,
+    "reparto": "aleatorio",
+    "grupo": null,
+    "fecha": null,
+    "prueba": 0.2,
+    "semilla": 42,
+    "pliegues": 5,
+    "imputacion": "mediana",
+    "indicador_faltantes": false,
+    "escalar": true,
+    "min_frecuencia": null,
+    "modelos": null,
+    "balancear": false,
+    "objetivo_log": false,
+    "calibrar": null,
+    "ajustar": null,
+    "metrica": null,
+    "rapido": false,
+    "n_jobs": 1,
+    "costos": {
+      "fn": 3,
+      "fp": 1
+    },
+    "intervalo": false,
+    "auditar": [
+      "Gender",
+      "Marital status",
+      "Nacionality",
+      "International"
+    ],
+    "importancia": true,
+    "estricto": false,
+    "salida": "/Applications/MAMP/htdocs/desercion-estudiantil/modelos/desercion_b",
+    "nombre": "desercion_b",
+    "cargar": "<function cargar_b at 0x10a0af2e0>",
+    "objetivo": "desertor",
+    "tipo": "clasificacion"
+  },
+  "versiones": {
+    "python": "3.13.5",
+    "scikit-learn": "1.9.1",
+    "pandas": "3.1.1",
+    "numpy": "2.5.4",
+    "joblib": "1.6.0"
+  },
+  "creado": "2026-11-18T02:11:04+00:00",
+  "aviso": "Carga este archivo solo si lo creaste tú: joblib puede ejecutar código al abrir un modelo ajeno."
+}

@@ -1,0 +1,327 @@
+{
+ "generado": "2026-11-18T18:49:10+00:00",
+ "modelos": {
+  "a": {
+   "carpeta": "desercion_a_sin_beca",
+   "algoritmo": "bosque",
+   "umbral": 0.25,
+   "creado": "2026-11-18T04:14:21+00:00",
+   "versiones": {
+    "python": "3.13.5",
+    "scikit-learn": "1.9.1",
+    "pandas": "3.1.1",
+    "numpy": "2.5.4",
+    "joblib": "1.6.0"
+   },
+   "prueba": {
+    "estudiantes": 726,
+    "desertores": 284
+   },
+   "detecta": 252,
+   "se_escapan": 32,
+   "falsas_alarmas": 264,
+   "recall": 0.887,
+   "precision": 0.488,
+   "costo": 360,
+   "costo_sin_modelo": 852,
+   "average_precision_validacion": 0.6781,
+   "average_precision_linea_base": 0.3915
+  },
+  "b": {
+   "carpeta": "desercion_b",
+   "algoritmo": "logística",
+   "umbral": 0.34,
+   "creado": "2026-11-18T02:11:04+00:00",
+   "versiones": {
+    "python": "3.13.5",
+    "scikit-learn": "1.9.1",
+    "pandas": "3.1.1",
+    "numpy": "2.5.4",
+    "joblib": "1.6.0"
+   },
+   "prueba": {
+    "estudiantes": 726,
+    "desertores": 284
+   },
+   "detecta": 257,
+   "se_escapan": 27,
+   "falsas_alarmas": 64,
+   "recall": 0.905,
+   "precision": 0.801,
+   "costo": 145,
+   "costo_sin_modelo": 852,
+   "average_precision_validacion": 0.9263,
+   "average_precision_linea_base": 0.3915
+  }
+ },
+ "reglas_b": [
+  {
+   "regla": "Aprobó 0 materias en el primer semestre",
+   "detecta": 122,
+   "se_escapan": 162,
+   "falsas_alarmas": 20,
+   "recall": 0.43,
+   "precision": 0.859,
+   "costo": 506
+  },
+  {
+   "regla": "Aprobó menos de la mitad de las materias inscritas",
+   "detecta": 161,
+   "se_escapan": 123,
+   "falsas_alarmas": 2,
+   "recall": 0.567,
+   "precision": 0.988,
+   "costo": 371
+  },
+  {
+   "regla": "Aprobó 5 materias o menos (corte elegido con el entrenamiento)",
+   "detecta": 250,
+   "se_escapan": 34,
+   "falsas_alarmas": 147,
+   "recall": 0.88,
+   "precision": 0.63,
+   "costo": 249
+  }
+ ],
+ "auditoria": {
+  "a": {
+   "Gender": [
+    {
+     "grupo": "grupo 0",
+     "estudiantes": 438,
+     "desertores_reales": 0.297,
+     "marcados": 0.635,
+     "recall": 0.854
+    },
+    {
+     "grupo": "grupo 1",
+     "estudiantes": 288,
+     "desertores_reales": 0.535,
+     "marcados": 0.826,
+     "recall": 0.916
+    }
+   ],
+   "Marital status": [
+    {
+     "grupo": "Soltero/a",
+     "estudiantes": 632,
+     "desertores_reales": 0.358,
+     "marcados": 0.672,
+     "recall": 0.858
+    },
+    {
+     "grupo": "Casado/a",
+     "estudiantes": 63,
+     "desertores_reales": 0.667,
+     "marcados": 0.952,
+     "recall": 1.0
+    }
+   ],
+   "Nacionality": [
+    {
+     "grupo": "grupo 1",
+     "estudiantes": 708,
+     "desertores_reales": 0.39,
+     "marcados": 0.713,
+     "recall": 0.895
+    }
+   ],
+   "International": [
+    {
+     "grupo": "grupo 0",
+     "estudiantes": 708,
+     "desertores_reales": 0.39,
+     "marcados": 0.713,
+     "recall": 0.895
+    }
+   ]
+  },
+  "b": {
+   "Gender": [
+    {
+     "grupo": "grupo 0",
+     "estudiantes": 438,
+     "desertores_reales": 0.297,
+     "marcados": 0.345,
+     "recall": 0.877
+    },
+    {
+     "grupo": "grupo 1",
+     "estudiantes": 288,
+     "desertores_reales": 0.535,
+     "marcados": 0.59,
+     "recall": 0.929
+    }
+   ],
+   "Marital status": [
+    {
+     "grupo": "Soltero/a",
+     "estudiantes": 632,
+     "desertores_reales": 0.358,
+     "marcados": 0.411,
+     "recall": 0.898
+    },
+    {
+     "grupo": "Casado/a",
+     "estudiantes": 63,
+     "desertores_reales": 0.667,
+     "marcados": 0.698,
+     "recall": 0.952
+    }
+   ],
+   "Nacionality": [
+    {
+     "grupo": "grupo 1",
+     "estudiantes": 708,
+     "desertores_reales": 0.39,
+     "marcados": 0.439,
+     "recall": 0.906
+    }
+   ],
+   "International": [
+    {
+     "grupo": "grupo 0",
+     "estudiantes": 708,
+     "desertores_reales": 0.39,
+     "marcados": 0.439,
+     "recall": 0.906
+    }
+   ]
+  }
+ },
+ "cobertura": {
+  "estudiantes": 3630,
+  "carrera": {
+   "9500": 666,
+   "9238": 313,
+   "9773": 297,
+   "9147": 272,
+   "9085": 262,
+   "9670": 220,
+   "9991": 214,
+   "9254": 211,
+   "8014": 194,
+   "9070": 184,
+   "171": 178,
+   "9003": 173,
+   "9853": 142,
+   "9130": 120,
+   "9119": 106,
+   "9556": 69,
+   "33": 9
+  },
+  "forma_ingreso": {
+   "1": 1408,
+   "17": 713,
+   "39": 664,
+   "43": 237,
+   "44": 157,
+   "7": 132,
+   "18": 108,
+   "42": 66,
+   "51": 46,
+   "16": 30,
+   "53": 25,
+   "15": 20,
+   "10": 10,
+   "5": 8,
+   "2": 3,
+   "57": 1,
+   "26": 1,
+   "27": 1
+  },
+  "estudios_previos": {
+   "1": 3019,
+   "39": 164,
+   "19": 149,
+   "3": 122,
+   "12": 39,
+   "40": 34,
+   "42": 28,
+   "2": 22,
+   "6": 15,
+   "9": 11,
+   "4": 7,
+   "43": 6,
+   "38": 6,
+   "10": 4,
+   "15": 2,
+   "5": 1,
+   "14": 1
+  },
+  "edad_por_forma_ingreso": {
+   "1": [
+    17,
+    47
+   ],
+   "2": [
+    28,
+    57
+   ],
+   "5": [
+    18,
+    23
+   ],
+   "7": [
+    18,
+    59
+   ],
+   "10": [
+    18,
+    23
+   ],
+   "15": [
+    18,
+    59
+   ],
+   "16": [
+    18,
+    25
+   ],
+   "17": [
+    17,
+    38
+   ],
+   "18": [
+    18,
+    39
+   ],
+   "26": [
+    31,
+    31
+   ],
+   "27": [
+    53,
+    53
+   ],
+   "39": [
+    24,
+    70
+   ],
+   "42": [
+    18,
+    54
+   ],
+   "43": [
+    18,
+    55
+   ],
+   "44": [
+    19,
+    43
+   ],
+   "51": [
+    18,
+    44
+   ],
+   "53": [
+    20,
+    27
+   ],
+   "57": [
+    37,
+    37
+   ]
+  }
+ }
+}
